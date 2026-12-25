@@ -12,9 +12,11 @@ import {
 import FeatureCard from "../FeatureCard";
 
 const FeatureCardGroup = ({
+  alphabetHeight,
   char,
   items,
 }: {
+  alphabetHeight: number;
   char: string;
   items: { name: string; url: string }[];
 }) => {
@@ -30,10 +32,11 @@ const FeatureCardGroup = ({
         },
       }}
       id={char}
+      style={{ scrollMarginTop: alphabetHeight }}
     >
       <Box
         position="sticky"
-        top={40}
+        top={alphabetHeight}
         mt={40}
         mb={10}
         zIndex={10}
