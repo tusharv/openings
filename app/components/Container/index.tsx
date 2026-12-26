@@ -31,6 +31,7 @@ const Container = () => {
   const [data, setData] = useState([] as ICompany[]);
   const [rawData, setRawData] = useState([] as ICompany[]);
   const [searchTerm, setSearchTerm] = useState('' as string);
+  const [alphabetHeight, setAlphabetHeight] = useState(0);
   const [pageState, setPageState] = useState(PAGE_STATE.LOADING);
 
   useEffect(() => {
@@ -183,6 +184,9 @@ const Container = () => {
           justifyContent='center'
           alignItems='center'
           position='sticky'
+          onLayout={({ nativeEvent }) =>
+            setAlphabetHeight(Math.ceil(nativeEvent.layout.height))
+          }
           top={0}
           w='100%'
           zIndex={10}
@@ -206,7 +210,12 @@ const Container = () => {
         </Box>
         <Box zIndex={9}>
           {Object.entries(groupedData).map(([char, items]) => (
-            <FeatureCardGroup key={char} char={char} items={items} />
+            <FeatureCardGroup
+              key={char}
+              char={char}
+              items={items}
+              alphabetHeight={alphabetHeight}
+            />
           ))}
         </Box>
         <Box
